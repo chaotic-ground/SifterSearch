@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/chaotic-ground/SifterSearch/compare/v0.8.0...v0.8.1) (2026-12-05)
+
+
+### Bugfixes
+
+* drop the results page's categories without setCategoryLinks() ([#110](https://github.com/chaotic-ground/SifterSearch/issues/110)) ([e6200a8](https://github.com/chaotic-ground/SifterSearch/commit/e6200a8a308bb9f0237d9550fed9d74021c49a3c))
+
 ## [0.8.0](https://github.com/chaotic-ground/SifterSearch/compare/v0.7.2...v0.8.0) (2026-08-17)
 
 
