@@ -87,5 +87,13 @@ module.exports = {
 				mw.util.addCSS( '.suggestions-special { display: none; }' );
 			}
 		}
+
+		// From MediaWiki 1.47 searchSuggest attaches the widget only when its own
+		// init() runs, which mediawiki.page.ready does for the module it loads:
+		// this one. Before 1.47 it attached on load and exports nothing.
+		const { init } = require( 'mediawiki.searchSuggest' );
+		if ( init ) {
+			init();
+		}
 	}
 };
