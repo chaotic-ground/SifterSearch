@@ -3,6 +3,7 @@
 namespace MediaWiki\Extension\SifterSearch;
 
 use MediaWiki\Config\Config;
+use MediaWiki\Content\Hook\ContentAlterParserOutputHook;
 use MediaWiki\Hook\BeforePageDisplayHook;
 use MediaWiki\JobQueue\JobQueueGroup;
 use MediaWiki\Page\Hook\PageDeleteCompleteHook;
@@ -17,6 +18,7 @@ use MediaWiki\Title\Title;
  */
 class Hooks implements
 	BeforePageDisplayHook,
+	ContentAlterParserOutputHook,
 	ResourceLoaderRegisterModulesHook,
 	SkinPageReadyConfigHook,
 	RevisionRecordInsertedHook,
@@ -66,10 +68,25 @@ class Hooks implements
 			// so it stays a JS config var rather than joining ClientConfig.
 			$out->addJsConfigVars( 'wgSifterSearchOnResultsPage', true );
 			$out->addModules( 'ext.sifter.results' );
-			// The results page opts out of indexing, which files it under the
-			// "Noindexed pages" tracking category; that footer is noise on a
-			// search page, so drop its category links before they render.
-			$out->setCategoryLinks( [] );
+		}
+	}
+
+	/**
+	 * The results page opts out of indexing, which files it under the
+	 * "Noindexed pages" tracking category; that footer is noise on a search
+	 * page, so the page keeps no categories. Done on the parser output because
+	 * OutputPage::setCategoryLinks(), which used to clear them at display
+	 * time, is gone in MediaWiki 1.47.
+	 *
+	 * @param \MediaWiki\Content\Content $content
+	 * @param Title $title
+	 * @param \MediaWiki\Parser\ParserOutput $parserOutput
+	 */
+	public function onContentAlterParserOutput( $content, $title, $parserOutput ): void {
+		$resultsPage = $this->config->get( 'SifterSearchResultsPage' );
+		$resultsTitle = $resultsPage !== '' ? Title::newFromText( $resultsPage ) : null;
+		if ( $resultsTitle && $title->equals( $resultsTitle ) ) {
+			$parserOutput->setCategories( [] );
 		}
 	}
 
