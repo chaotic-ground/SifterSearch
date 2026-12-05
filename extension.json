@@ -62,6 +62,7 @@
 	},
 	"Hooks": {
 		"BeforePageDisplay": "main",
+		"ContentAlterParserOutput": "main",
 		"ResourceLoaderRegisterModules": "main",
 		"SkinPageReadyConfig": "main",
 		"RevisionRecordInserted": "main",
