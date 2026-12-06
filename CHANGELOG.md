@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.3](https://github.com/chaotic-ground/SifterSearch/compare/v0.8.2...v0.8.3) (2026-12-06)
+
+
+### Bugfixes
+
+* attach core's suggestions before watching their links ([#116](https://github.com/chaotic-ground/SifterSearch/issues/116)) ([8202ede](https://github.com/chaotic-ground/SifterSearch/commit/8202ede31c53e9e0278a246c6b937830592b0ab3))
+
 ## [0.8.2](https://github.com/chaotic-ground/SifterSearch/compare/v0.8.1...v0.8.2) (2026-12-06)
 
 
