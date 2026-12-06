@@ -17,7 +17,7 @@ module.exports = [
 		ignores: [ ...( config.ignores || [] ), 'resources/**' ]
 	} ),
 	// resources/ is browser code loaded by ResourceLoader.
-	...wikimedia( 'client', 'mediawiki' ).map( ( config ) => isGlobalIgnore( config ) ? config : {
+	...wikimedia( 'client', 'mediawiki', 'jquery' ).map( ( config ) => isGlobalIgnore( config ) ? config : {
 		...config,
 		basePath: 'resources'
 	} ),
