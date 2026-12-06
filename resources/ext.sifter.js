@@ -70,6 +70,16 @@ module.exports = {
 			} };
 		};
 
+		// From MediaWiki 1.47 searchSuggest attaches the widget only when its own
+		// init() runs, which mediawiki.page.ready does for the module it loads:
+		// this one. Before 1.47 it attached on load and exports nothing. Done
+		// before the links are watched below, since attaching is what creates the
+		// .suggestions containers that rewriteSuggestionLinks() observes.
+		const { init } = require( 'mediawiki.searchSuggest' );
+		if ( init ) {
+			init();
+		}
+
 		// Core builds the suggestion links out of the search form: on a wiki that
 		// answers its own search they are MediaWiki's "Go", with the last row's
 		// &fulltext=1 reaching Special:Search. ext.sifter.retarget aims the form
@@ -86,14 +96,6 @@ module.exports = {
 			if ( !resultsPageUrl() ) {
 				mw.util.addCSS( '.suggestions-special { display: none; }' );
 			}
-		}
-
-		// From MediaWiki 1.47 searchSuggest attaches the widget only when its own
-		// init() runs, which mediawiki.page.ready does for the module it loads:
-		// this one. Before 1.47 it attached on load and exports nothing.
-		const { init } = require( 'mediawiki.searchSuggest' );
-		if ( init ) {
-			init();
 		}
 	}
 };
