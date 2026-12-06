@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.2](https://github.com/chaotic-ground/SifterSearch/compare/v0.8.1...v0.8.2) (2026-12-06)
+
+
+### Bugfixes
+
+* attach core's search suggestions on MediaWiki 1.47 ([#112](https://github.com/chaotic-ground/SifterSearch/issues/112)) ([795016a](https://github.com/chaotic-ground/SifterSearch/commit/795016a28a84d87cf4cc0216decf3b5769611b78))
+
 ## [0.8.1](https://github.com/chaotic-ground/SifterSearch/compare/v0.8.0...v0.8.1) (2026-12-05)
 
 
