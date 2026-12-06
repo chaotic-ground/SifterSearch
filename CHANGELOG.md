@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.4](https://github.com/chaotic-ground/SifterSearch/compare/v0.8.3...v0.8.4) (2026-12-06)
+
+
+### Bugfixes
+
+* watch suggestion links once searchSuggest has built its containers ([#121](https://github.com/chaotic-ground/SifterSearch/issues/121)) ([2b292c4](https://github.com/chaotic-ground/SifterSearch/commit/2b292c43811b2886d97ce01462766eb349fac88f))
+
 ## [0.8.3](https://github.com/chaotic-ground/SifterSearch/compare/v0.8.2...v0.8.3) (2026-12-06)
 
 
