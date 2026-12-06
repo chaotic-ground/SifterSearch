@@ -78,22 +78,23 @@ module.exports = {
 		// link would arrive at the results page carrying the title as its query.
 		// Send them where they mean to go instead, and where nothing else carries
 		// the submit, route that too.
+		// From MediaWiki 1.47 searchSuggest attaches the widget only when its own
+		// init() runs, which mediawiki.page.ready does for the module it loads:
+		// this one. Before 1.47 it attached on load and exports nothing. Its
+		// init() builds the suggestion containers in a document-ready callback,
+		// so watch them from one queued after it.
+		const { init } = require( 'mediawiki.searchSuggest' );
+		if ( init ) {
+			init();
+		}
 		if ( !fullText || resultsPageUrl() ) {
-			rewriteSuggestionLinks();
+			$( rewriteSuggestionLinks );
 		}
 		if ( !fullText ) {
 			navigateToTopResultOnSubmit();
 			if ( !resultsPageUrl() ) {
 				mw.util.addCSS( '.suggestions-special { display: none; }' );
 			}
-		}
-
-		// From MediaWiki 1.47 searchSuggest attaches the widget only when its own
-		// init() runs, which mediawiki.page.ready does for the module it loads:
-		// this one. Before 1.47 it attached on load and exports nothing.
-		const { init } = require( 'mediawiki.searchSuggest' );
-		if ( init ) {
-			init();
 		}
 	}
 };
