@@ -2,7 +2,8 @@
 	"root": true,
 	"extends": [
 		"wikimedia/client",
-		"wikimedia/mediawiki"
+		"wikimedia/mediawiki",
+		"wikimedia/jquery"
 	],
 	"parserOptions": {
 		"ecmaVersion": 2022

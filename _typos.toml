@@ -1,0 +1,4 @@
+[default]
+# release-please writes each commit's short hash into CHANGELOG.md as a link to the commit, and
+# a short hash made of letters a-f can read to typos as a misspelt word.
+extend-ignore-re = ["\\[[0-9a-f]{7}\\]\\(https://github\\.com/[^)]*/commit/[0-9a-f]{40}\\)"]
