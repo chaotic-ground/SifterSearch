@@ -72,9 +72,7 @@ module.exports = {
 
 		// From MediaWiki 1.47 searchSuggest attaches the widget only when its own
 		// init() runs, which mediawiki.page.ready does for the module it loads:
-		// this one. Before 1.47 it attached on load and exports nothing. Done
-		// before the links are watched below, since attaching is what creates the
-		// .suggestions containers that rewriteSuggestionLinks() observes.
+		// this one. Before 1.47 it attached on load and exports nothing.
 		const { init } = require( 'mediawiki.searchSuggest' );
 		if ( init ) {
 			init();
@@ -88,8 +86,13 @@ module.exports = {
 		// link would arrive at the results page carrying the title as its query.
 		// Send them where they mean to go instead, and where nothing else carries
 		// the submit, route that too.
+		//
+		// rewriteSuggestionLinks() watches the .suggestions containers, which
+		// searchSuggest creates in a document-ready callback: from 1.47 inside the
+		// init() just above. jQuery runs ready callbacks in the order they were
+		// added, and never synchronously, so queue this one behind it.
 		if ( !fullText || resultsPageUrl() ) {
-			rewriteSuggestionLinks();
+			$( rewriteSuggestionLinks );
 		}
 		if ( !fullText ) {
 			navigateToTopResultOnSubmit();
