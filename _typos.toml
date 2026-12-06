@@ -1,0 +1,3 @@
+[files]
+# Written by release-please: its short commit hashes are not words.
+extend-exclude = ["CHANGELOG.md"]
