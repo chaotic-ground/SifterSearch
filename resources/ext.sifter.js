@@ -74,7 +74,9 @@ module.exports = {
 		// init() runs, which mediawiki.page.ready does for the module it loads:
 		// this one. Before 1.47 it attached on load and exports nothing. Done
 		// before the links are watched below, since attaching is what creates the
-		// .suggestions containers that rewriteSuggestionLinks() observes.
+		// .suggestions containers that rewriteSuggestionLinks() observes. init()
+		// does that in a document-ready callback, so the watch starts from one
+		// queued after it.
 		const { init } = require( 'mediawiki.searchSuggest' );
 		if ( init ) {
 			init();
@@ -89,7 +91,7 @@ module.exports = {
 		// Send them where they mean to go instead, and where nothing else carries
 		// the submit, route that too.
 		if ( !fullText || resultsPageUrl() ) {
-			rewriteSuggestionLinks();
+			$( rewriteSuggestionLinks );
 		}
 		if ( !fullText ) {
 			navigateToTopResultOnSubmit();
