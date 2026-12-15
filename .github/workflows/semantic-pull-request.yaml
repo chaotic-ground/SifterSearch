@@ -6,7 +6,7 @@ name: Semantic Pull Request
 # drops the change from the changelog and from the version bump.
 
 on:
-  pull_request_target:  # zizmor: ignore[dangerous-triggers]
+  pull_request:
     types:
       - opened
       - edited
@@ -17,8 +17,7 @@ on:
 
 permissions: {}
 
-# Cancel superseded runs. Keyed on the pull request number, not github.ref: under
-# pull_request_target that is the base branch, so every pull request would share one group.
+# Cancel superseded runs, one group per pull request.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
@@ -34,7 +33,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Fork and Dependabot PRs get a read-only token, so commenting may fail there.
       - if: always() && (steps.lint_pr_title.outputs.error_message != null)
+        continue-on-error: true
         uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88  # v3.0.5
         with:
           header: pr-title-lint-error
@@ -48,6 +49,7 @@ jobs:
             ```
 
       - if: ${{ steps.lint_pr_title.outputs.error_message == null }}
+        continue-on-error: true
         uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88  # v3.0.5
         with:
           header: pr-title-lint-error
