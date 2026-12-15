@@ -4,3 +4,8 @@
 /package-lock.json
 /.eslintcache
 /.stylelintcache
+
+# OpenTofu
+/.tf/.terraform/
+/.tf/terraform.tfstate
+/.tf/terraform.tfstate.backup
