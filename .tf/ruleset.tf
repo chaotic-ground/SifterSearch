@@ -1,3 +1,8 @@
+# Rulesets import only by numeric ID; recreating the ruleset gives it a new one.
+import {
+  id = "SifterSearch:29580841"
+  to = github_repository_ruleset.default
+}
 resource "github_repository_ruleset" "default" {
   name        = "default"
   repository  = github_repository.this.name
