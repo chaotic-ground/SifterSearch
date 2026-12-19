@@ -51,6 +51,7 @@ resource "github_repository_ruleset" "default" {
       dynamic "required_check" {
         for_each = [
           "actionlint",
+          "repository-only",
           "semantic-pull-request",
           "test (composer-test)",
           "test (npm-test)",
