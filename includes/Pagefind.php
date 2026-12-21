@@ -49,24 +49,32 @@ class Pagefind {
 	 *   null if we have no naming for it.
 	 */
 	private static function platformBinaryName(): ?string {
-		$arch = strtolower( php_uname( 'm' ) );
-		if ( $arch === 'x86_64' || $arch === 'amd64' ) {
-			$arch = 'x64';
-		} elseif ( $arch === 'aarch64' || $arch === 'arm64' ) {
-			$arch = 'arm64';
-		} else {
+		return self::binaryNameFor( PHP_OS_FAMILY, php_uname( 'm' ) );
+	}
+
+	/**
+	 * Kept apart from platformBinaryName() so the naming can be tested for
+	 * platforms other than the one running the tests.
+	 *
+	 * @param string $osFamily A PHP_OS_FAMILY value.
+	 * @param string $machine A php_uname( 'm' ) value.
+	 * @return string|null Expected binary filename, or null if we have no naming for it.
+	 */
+	private static function binaryNameFor( string $osFamily, string $machine ): ?string {
+		$arch = match ( strtolower( $machine ) ) {
+			'x86_64', 'amd64' => 'x64',
+			'aarch64', 'arm64' => 'arm64',
+			default => null,
+		};
+		if ( $arch === null ) {
 			return null;
 		}
 
-		switch ( PHP_OS_FAMILY ) {
-			case 'Linux':
-				return "pagefind-linux-$arch";
-			case 'Darwin':
-				return "pagefind-darwin-$arch";
-			case 'Windows':
-				return "pagefind-windows-$arch.exe";
-			default:
-				return null;
-		}
+		return match ( $osFamily ) {
+			'Linux' => "pagefind-linux-$arch",
+			'Darwin' => "pagefind-darwin-$arch",
+			'Windows' => "pagefind-windows-$arch.exe",
+			default => null,
+		};
 	}
 }
