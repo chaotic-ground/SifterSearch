@@ -2,6 +2,7 @@
 
 namespace MediaWiki\Extension\SifterSearch\Tests\Unit;
 
+use MediaWiki\Config\HashConfig;
 use MediaWiki\Extension\SifterSearch\BuildIndexJob;
 use MediaWiki\Title\Title;
 use MediaWikiUnitTestCase;
@@ -86,5 +87,29 @@ class BuildIndexJobTest extends MediaWikiUnitTestCase {
 			$expected,
 			$this->job()->isCacheCurrent( $entry, '20260817000000', 'en' )
 		);
+	}
+
+	public static function provideCacheDirs() {
+		return [
+			'the configured cache dir wins, minus a trailing slash' => [
+				'/srv/sifter/', '/var/cache/mw', '/srv/sifter'
+			],
+			'otherwise a subdirectory of $wgCacheDirectory' => [
+				'', '/var/cache/mw/', '/var/cache/mw/sifter-search'
+			],
+			'neither configured' => [ '', false, null ],
+		];
+	}
+
+	/**
+	 * @dataProvider provideCacheDirs
+	 */
+	public function testResolveCacheDir( string $sifterCacheDir, $cacheDirectory, ?string $expected ) {
+		$config = new HashConfig( [
+			'SifterSearchCacheDir' => $sifterCacheDir,
+			'CacheDirectory' => $cacheDirectory,
+		] );
+
+		$this->assertSame( $expected, $this->job()->resolveCacheDir( $config ) );
 	}
 }
